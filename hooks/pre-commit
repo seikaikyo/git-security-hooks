@@ -22,8 +22,16 @@ fi
 
 echo -e "${YELLOW}🔍 Scanning for secrets...${NC}"
 
+# Always use the config shipped next to this hook, so a .gitleaks.toml in the
+# scanned repository cannot change or disable the rules.
+CONFIG="$(dirname "$0")/gitleaks.toml"
+if [ ! -f "$CONFIG" ]; then
+    echo -e "${RED}gitleaks config not found: $CONFIG. Commit blocked.${NC}"
+    exit 1
+fi
+
 # Scan staged files with gitleaks
-gitleaks protect --staged --no-banner --redact 2>/dev/null
+gitleaks protect --staged --no-banner --redact --config "$CONFIG" 2>/dev/null
 
 if [ $? -ne 0 ]; then
     echo ""

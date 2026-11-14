@@ -1,0 +1,6 @@
+# Config used by hooks/pre-commit. Passing it with --config means a
+# .gitleaks.toml inside the scanned repository is not applied.
+title = "git-security-hooks"
+
+[extend]
+useDefault = true
