@@ -40,6 +40,7 @@ else
         echo "  macOS:  brew install gitleaks"
         echo "  Linux:  https://github.com/gitleaks/gitleaks#installation"
         echo ""
+        echo "Until gitleaks is installed, the hook blocks every commit."
         read -p "Continue without gitleaks? (y/n) " -n 1 -r
         echo
         if [[ ! $REPLY =~ ^[Yy]$ ]]; then

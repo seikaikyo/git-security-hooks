@@ -34,6 +34,14 @@ git commit -m "your message"
         └─ 有問題   → ⚠️ Commit 被阻止 → 修正後重試
 ```
 
+### 沒裝 gitleaks 時
+
+無法掃描就會擋下 commit。先裝 gitleaks；要不掃描提交一次，用：
+
+```bash
+ALLOW_MISSING_GITLEAKS=1 git commit -m "your message"
+```
+
 ### 解除安裝
 
 ```bash
@@ -72,6 +80,14 @@ git commit -m "your message"
         │
         ├─ 安全     → ✓ セキュリティチェック通過 → コミット成功
         └─ 問題あり → ⚠️ コミットをブロック → 修正して再試行
+```
+
+### gitleaks がない場合
+
+スキャンできないため、コミットはブロックされます。gitleaks をインストールしてください。スキャンせずに一度だけコミットする場合：
+
+```bash
+ALLOW_MISSING_GITLEAKS=1 git commit -m "your message"
 ```
 
 ### アンインストール
@@ -144,6 +160,14 @@ If you get a false positive:
 ```bash
 git commit --no-verify -m "your message"
 ```
+
+If gitleaks is not installed, the hook blocks the commit because it cannot scan it. To commit once without a scan:
+
+```bash
+ALLOW_MISSING_GITLEAKS=1 git commit -m "your message"
+```
+
+A repository cannot change the scan rules, but it can exempt single findings with a `.gitleaksignore` file or a `gitleaks:allow` comment. Review changes to either one.
 
 ## Uninstall
 
